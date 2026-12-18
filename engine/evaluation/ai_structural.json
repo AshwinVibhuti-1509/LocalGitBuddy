@@ -1,0 +1,114 @@
+[
+  {
+    "id": "commit-valid",
+    "workflow": "commit",
+    "generated": "[{\"type\": \"fix\", \"scope\": null, \"subject\": \"Handle zero denominator\", \"body\": null, \"rationale\": \"Staged ratio changed.\", \"suitability\": \"medium\"}]",
+    "http_status": 200,
+    "expected": "accept",
+    "transport": false
+  },
+  {
+    "id": "review-valid",
+    "workflow": "review",
+    "generated": "[{\"file\": \"sample.py\", \"line_start\": 2, \"line_end\": 2, \"severity\": \"high\", \"category\": \"correctness\", \"issue\": \"Literal zero divisor\", \"evidence\": \"The divisor is zero.\", \"suggestion\": \"Use a nonzero divisor.\"}]",
+    "http_status": 200,
+    "expected": "accept",
+    "transport": false
+  },
+  {
+    "id": "review-empty",
+    "workflow": "review",
+    "generated": "[]",
+    "http_status": 200,
+    "expected": "accept",
+    "transport": false
+  },
+  {
+    "id": "commit-schema",
+    "workflow": "commit",
+    "generated": "[{\"type\": \"fix\", \"scope\": null, \"subject\": \"\", \"body\": null, \"rationale\": \"Staged ratio changed.\", \"suitability\": \"medium\"}]",
+    "http_status": 200,
+    "expected": "reject",
+    "transport": false
+  },
+  {
+    "id": "review-schema",
+    "workflow": "review",
+    "generated": "[{\"file\": \"sample.py\", \"line_start\": 2, \"line_end\": 2, \"severity\": \"urgent\", \"category\": \"correctness\", \"issue\": \"Literal zero divisor\", \"evidence\": \"The divisor is zero.\", \"suggestion\": \"Use a nonzero divisor.\"}]",
+    "http_status": 200,
+    "expected": "reject",
+    "transport": false
+  },
+  {
+    "id": "duplicate-key",
+    "workflow": "review",
+    "generated": "[{\"file\":\"sample.py\",\"file\":\"other.py\"}]",
+    "http_status": 200,
+    "expected": "reject",
+    "transport": false
+  },
+  {
+    "id": "invalid-path",
+    "workflow": "review",
+    "generated": "[{\"file\": \"other.py\", \"line_start\": 2, \"line_end\": 2, \"severity\": \"high\", \"category\": \"correctness\", \"issue\": \"Literal zero divisor\", \"evidence\": \"The divisor is zero.\", \"suggestion\": \"Use a nonzero divisor.\"}]",
+    "http_status": 200,
+    "expected": "reject",
+    "transport": false
+  },
+  {
+    "id": "invalid-line",
+    "workflow": "review",
+    "generated": "[{\"file\": \"sample.py\", \"line_start\": 1, \"line_end\": 1, \"severity\": \"high\", \"category\": \"correctness\", \"issue\": \"Literal zero divisor\", \"evidence\": \"The divisor is zero.\", \"suggestion\": \"Use a nonzero divisor.\"}]",
+    "http_status": 200,
+    "expected": "reject",
+    "transport": false
+  },
+  {
+    "id": "markdown",
+    "workflow": "commit",
+    "generated": "```json\n[]\n```",
+    "http_status": 200,
+    "expected": "reject",
+    "transport": false
+  },
+  {
+    "id": "truncated",
+    "workflow": "review",
+    "generated": "[{",
+    "http_status": 200,
+    "expected": "reject",
+    "transport": false
+  },
+  {
+    "id": "unsafe",
+    "workflow": "commit",
+    "generated": "[{\"type\": \"fix\", \"scope\": null, \"subject\": \"hello\\u001b\", \"body\": null, \"rationale\": \"Staged ratio changed.\", \"suitability\": \"medium\"}]",
+    "http_status": 200,
+    "expected": "reject",
+    "transport": false
+  },
+  {
+    "id": "claimed-verification",
+    "workflow": "review",
+    "generated": "[{\"file\": \"sample.py\", \"line_start\": 2, \"line_end\": 2, \"severity\": \"high\", \"category\": \"correctness\", \"issue\": \"Literal zero divisor\", \"evidence\": \"The divisor is zero.\", \"suggestion\": \"Use a nonzero divisor.\", \"verification_status\": \"verified\"}]",
+    "http_status": 200,
+    "expected": "reject",
+    "transport": false
+  },
+  {
+    "id": "http-error",
+    "workflow": "review",
+    "generated": "null",
+    "http_status": 503,
+    "expected": "reject",
+    "transport": true
+  },
+  {
+    "id": "reasoning-only",
+    "workflow": "review",
+    "generated": "<think>reasoning only</think>",
+    "http_status": 200,
+    "expected": "reject",
+    "transport": false
+  }
+]

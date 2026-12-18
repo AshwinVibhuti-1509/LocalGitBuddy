@@ -1,0 +1,23 @@
+# Local artifacts and private evidence
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+*.whl
+*.tar.gz
+*.zip
+*.log
+*.tmp
+.env
+.env.*
+.DS_Store
+Thumbs.db
+evidence/
+audit/
+release_artifacts/
+private/

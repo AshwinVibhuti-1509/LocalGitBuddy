@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "localgitbuddy"
+version = "1.0.0rc1"
+description = "Read-only staged Git analysis and local AI-assisted commit and review intelligence"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+gitbuddy = "localgitbuddy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["localgitbuddy", "localgitbuddy.*"]
+namespaces = false

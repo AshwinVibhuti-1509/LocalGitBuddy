@@ -1,0 +1,7 @@
+include README.md pyproject.toml setup.py MANIFEST.in
+prune tests
+prune audit
+prune evaluation
+prune scripts
+prune .github
+prune release_artifacts

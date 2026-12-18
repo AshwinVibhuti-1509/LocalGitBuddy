@@ -1,0 +1,1 @@
+"""LocalGitBuddy package for Ollama-powered Git operations."""

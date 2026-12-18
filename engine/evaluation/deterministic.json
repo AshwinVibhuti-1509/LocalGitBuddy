@@ -1,0 +1,237 @@
+[
+  {
+    "id": "py-zero",
+    "path": "math.py",
+    "before": null,
+    "after": "def ratio():\n    return 9 / 0\n",
+    "unstaged": null,
+    "expected": [
+      [
+        "python.literal-zero-divisor",
+        2
+      ]
+    ],
+    "status": "complete",
+    "indicators": [],
+    "limitations": "Only the named rule and added-line anchor are evaluated; no semantic completeness claim."
+  },
+  {
+    "id": "py-dynamic",
+    "path": "parse.py",
+    "before": null,
+    "after": "def parse(s):\n    return eval(s)\n",
+    "unstaged": null,
+    "expected": [
+      [
+        "python.dynamic-execution",
+        2
+      ]
+    ],
+    "status": "complete",
+    "indicators": [],
+    "limitations": "Direct name only; binding and data flow are unknown."
+  },
+  {
+    "id": "py-default",
+    "path": "settings.py",
+    "before": null,
+    "after": "def append(item, items=[]):\n    items.append(item)\n    return items\n",
+    "unstaged": null,
+    "expected": [
+      [
+        "python.mutable-default",
+        1
+      ]
+    ],
+    "status": "complete",
+    "indicators": [],
+    "limitations": "Only the named rule and added-line anchor are evaluated; no semantic completeness claim."
+  },
+  {
+    "id": "py-after-return",
+    "path": "flow.py",
+    "before": null,
+    "after": "def choose():\n    return 1\n    print(2)\n",
+    "unstaged": null,
+    "expected": [
+      [
+        "python.after-return",
+        3
+      ]
+    ],
+    "status": "complete",
+    "indicators": [],
+    "limitations": "Only the named rule and added-line anchor are evaluated; no semantic completeness claim."
+  },
+  {
+    "id": "py-bare",
+    "path": "recover.py",
+    "before": null,
+    "after": "try:\n    int(\"x\")\nexcept:\n    pass\n",
+    "unstaged": null,
+    "expected": [
+      [
+        "python.bare-except",
+        3
+      ]
+    ],
+    "status": "complete",
+    "indicators": [],
+    "limitations": "Only the named rule and added-line anchor are evaluated; no semantic completeness claim."
+  },
+  {
+    "id": "py-safe",
+    "path": "safe.py",
+    "before": null,
+    "after": "def ratio(n):\n    return n / 2\n",
+    "unstaged": null,
+    "expected": [],
+    "status": "complete",
+    "indicators": [],
+    "limitations": "Only the named rule and added-line anchor are evaluated; no semantic completeness claim."
+  },
+  {
+    "id": "py-string",
+    "path": "text.py",
+    "before": null,
+    "after": "text = \"eval(x) and 1 / 0\"\n# eval(s)\n",
+    "unstaged": null,
+    "expected": [],
+    "status": "complete",
+    "indicators": [],
+    "limitations": "Only the named rule and added-line anchor are evaluated; no semantic completeness claim."
+  },
+  {
+    "id": "cpp-zero",
+    "path": "calc.cpp",
+    "before": null,
+    "after": "int f() { return 8 / 0; }\n",
+    "unstaged": null,
+    "expected": [
+      [
+        "cpp.literal-zero-divisor",
+        1
+      ]
+    ],
+    "status": "complete",
+    "indicators": [],
+    "limitations": "Lexical integer-zero pattern, not compilation or reachability."
+  },
+  {
+    "id": "cpp-buffer",
+    "path": "buffer.cpp",
+    "before": null,
+    "after": "void f(char* a, const char* b) {\n    strcpy(a,b);\n}\n",
+    "unstaged": null,
+    "expected": [
+      [
+        "cpp.buffer-operation.strcpy",
+        2
+      ]
+    ],
+    "status": "complete",
+    "indicators": [],
+    "limitations": "Call-like token, not verified bounds or name binding."
+  },
+  {
+    "id": "cpp-safe",
+    "path": "safe.cpp",
+    "before": null,
+    "after": "int f() { return 8 / 2; }\n",
+    "unstaged": null,
+    "expected": [],
+    "status": "complete",
+    "indicators": [],
+    "limitations": "Only the named rule and added-line anchor are evaluated; no semantic completeness claim."
+  },
+  {
+    "id": "cpp-comments",
+    "path": "notes.cpp",
+    "before": null,
+    "after": "// strcpy(a,b); 1 / 0\nconst char* s = \"gets(x)\";\n/* memcpy(a,b,2); */\nconst char* r = R\"tag(sprintf(a,b))tag\";\n",
+    "unstaged": null,
+    "expected": [],
+    "status": "complete",
+    "indicators": [],
+    "limitations": "Only the named rule and added-line anchor are evaluated; no semantic completeness claim."
+  },
+  {
+    "id": "unchanged-rule",
+    "path": "old.py",
+    "before": "x = 1 / 0\ny = 1\n",
+    "after": "x = 1 / 0\ny = 2\n",
+    "unstaged": null,
+    "expected": [],
+    "status": "complete",
+    "indicators": [],
+    "limitations": "Existing zero divisor is outside added lines and deliberately excluded."
+  },
+  {
+    "id": "index-isolation",
+    "path": "stage.py",
+    "before": null,
+    "after": "x = 1 / 0\n",
+    "unstaged": "x = 1 / 2\n",
+    "expected": [
+      [
+        "python.literal-zero-divisor",
+        1
+      ]
+    ],
+    "status": "complete",
+    "indicators": [],
+    "limitations": "The unstaged repair must not replace the staged object."
+  },
+  {
+    "id": "credential",
+    "path": "config.py",
+    "before": null,
+    "after": "API_KEY=\"SYNTHETIC_FIXTURE_VALUE_1234\"\nx = 1 / 0\n",
+    "unstaged": null,
+    "expected": [
+      [
+        "python.literal-zero-divisor",
+        2
+      ]
+    ],
+    "status": "complete",
+    "indicators": [
+      "credential_assignment"
+    ],
+    "limitations": "Synthetic credential indicator only; scanner is incomplete."
+  },
+  {
+    "id": "invalid-python",
+    "path": "broken.py",
+    "before": null,
+    "after": "def broken(:\n",
+    "unstaged": null,
+    "expected": [],
+    "status": "partial",
+    "indicators": [],
+    "limitations": "Syntax error makes AST coverage unavailable, not a clean result."
+  },
+  {
+    "id": "unsupported-language",
+    "path": "guide.md",
+    "before": null,
+    "after": "Documentation update\n",
+    "unstaged": null,
+    "expected": [],
+    "status": "not_applicable",
+    "indicators": [],
+    "limitations": "No Python/C++ lines eligible."
+  },
+  {
+    "id": "binary",
+    "path": "asset.bin",
+    "before": null,
+    "after": null,
+    "unstaged": null,
+    "expected": [],
+    "status": "rejected",
+    "indicators": [],
+    "limitations": "NUL-containing staged blob; fixture uses binary_hex instead of text.",
+    "binary_hex": "0062797465730a"
+  }
+]

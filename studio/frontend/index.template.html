@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<!-- POLICY -->
+<title>LocalGitBuddy Studio · 2.1</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="evidence.js"></script>
+<!-- DATA -->
+<script defer src="adapter.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to workspace</a>
+<div class="shell" id="shell">
+<aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+  <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M10 7v16a6 6 0 0 0 6 6h8M10 15h11a5 5 0 0 0 5-5"/><circle cx="10" cy="7" r="3"/><circle cx="26" cy="7" r="3"/><circle cx="26" cy="29" r="3"/></svg></div><div><strong>LocalGitBuddy</strong><small>STUDIO / 2.1</small></div></div>
+  <div class="edition" id="edition"></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav id="nav"></nav>
+  <div class="sidebar-bottom"><div class="nav-label">ENGINE</div><div class="engine-line"><span class="signal"></span> RC1 · Read-only</div><small>Git index is the source of truth</small><button id="tourLink" class="quiet">Guided tour</button><button id="shortcutsLink" class="quiet">Keyboard shortcuts</button><button id="projectLink" class="quiet">About this project <span aria-hidden="true">↗</span></button></div>
+</aside>
+<div class="workspace">
+<header class="topbar">
+  <button class="icon-button" id="toggleSidebar" title="Toggle sidebar" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true"><span aria-hidden="true">☰</span></button>
+  <span class="crumb">Studio <span>/</span> <strong id="crumb">Overview</strong></span>
+  <div class="top-actions"><span class="tiny-status" id="connectionLabel"></span><label for="repoSelect" class="sr-only">Repository or scenario</label><select id="repoSelect" aria-label="Repository or scenario"></select><button id="refresh" class="button secondary" title="Refresh staged snapshot">↻ <span>Refresh</span></button></div>
+</header>
+<div id="banner" class="banner" role="status"></div>
+<main id="main" tabindex="-1">
+<div class="page-head"><div><div class="eyebrow" id="eyebrow">WORKSPACE</div><h1 id="title">Repository overview</h1><p id="subtitle"></p></div><div id="headActions" class="head-actions"></div></div>
+<div id="content" class="content" aria-live="off"></div>
+</main>
+<footer class="statusbar"><span><span class="signal"></span> <span id="footerStatus">Ready</span></span><span id="footerDetails">Read-only · No telemetry</span></footer>
+</div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
