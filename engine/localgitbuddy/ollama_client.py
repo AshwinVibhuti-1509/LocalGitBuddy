@@ -42,7 +42,12 @@ class _BoundedHTTPResponse(http.client.HTTPResponse):
     def begin(self):
         if self.headers is not None:
             return
-        super().begin()
+        try:
+             super().begin()
+        except ValueError:
+            raise http.client.HTTPException(
+        "Invalid HTTP response framing."
+    ) from None
         if self.status != 200:
             return  # Error bodies are never read for diagnostics.
 
